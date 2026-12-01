@@ -26,7 +26,7 @@ jobs:
       REQUIRE_DB: "1"
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.0
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
