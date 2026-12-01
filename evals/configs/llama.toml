@@ -1,0 +1,9 @@
+# Optional second local model (~25 min on CPU). Not part of the reported experiments.
+extends = "baseline"
+description = "Agent: llama3.2:3b. Heading-aware chunks, no reranker."
+
+[agent]
+model = "llama3.2:3b"
+
+[llm]
+cassette = "evals/cassettes/llama.jsonl"

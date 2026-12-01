@@ -1,0 +1,25 @@
+description = "Local and free agent: qwen2.5:3b, heading-aware chunks, no reranker, answer@v2. Judge: Claude Haiku 5.5."
+
+[agent]
+provider = "ollama"
+model = "qwen2.5:3b"
+strategy = "heading"
+k = 5
+rerank = false
+classify_prompt = "latest"
+answer_prompt = "latest"
+
+[embedder]
+kind = "ollama"            # ollama = nomic-embed-text; fake = offline hashing (CI)
+
+[judge]
+enabled = true
+# A 3B judge graded verbatim-correct answers "incorrect" (M8), so the judge is a stronger,
+# different-family model. ~$0.0003 per judged answer at Haiku 5.5 prices.
+provider = "anthropic"
+model = "claude-haiku-5-5"
+prompt = "latest"
+
+[llm]
+mode = "live"              # live | record | replay
+cassette = "evals/cassettes/baseline.jsonl"

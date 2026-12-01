@@ -1,0 +1,10 @@
+# Experiment: model. Same retrieval as baseline; the agent is Claude Haiku 5.5 instead of qwen2.5:3b.
+extends = "baseline"
+description = "Agent: Claude Haiku 5.5. Heading-aware chunks, no reranker."
+
+[agent]
+provider = "anthropic"
+model = "claude-haiku-5-5"
+
+[llm]
+cassette = "evals/cassettes/haiku.jsonl"

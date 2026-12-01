@@ -1,0 +1,9 @@
+# Experiment: chunking. Same as haiku, with fixed-size chunks.
+extends = "haiku"
+description = "Agent: Claude Haiku 5.5. Fixed-size chunks (150 words, 30 overlap), no reranker."
+
+[agent]
+strategy = "fixed"
+
+[llm]
+cassette = "evals/cassettes/haiku-fixed.jsonl"

@@ -1,0 +1,9 @@
+# Experiment: reranking. Same as haiku, with the cross-encoder re-ordering the top 20.
+extends = "haiku"
+description = "Agent: Claude Haiku 5.5. Heading-aware chunks, cross-encoder reranker on."
+
+[agent]
+rerank = true
+
+[llm]
+cassette = "evals/cassettes/haiku-rerank.jsonl"
